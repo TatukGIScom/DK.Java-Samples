@@ -14,17 +14,13 @@ import tatukgis.jdk.PaintListener;
 import tatukgis.jdk.RenderEvent;
 import tatukgis.jdk.TGIS_CSCoordinateSystem;
 import tatukgis.jdk.TGIS_CSFactory;
-import tatukgis.jdk.TGIS_CompressionType;
 import tatukgis.jdk.TGIS_ControlCSSystem;
 import tatukgis.jdk.TGIS_ControlLegendMode;
 import tatukgis.jdk.TGIS_Extent;
 import tatukgis.jdk.TGIS_FileType;
 import tatukgis.jdk.TGIS_Layer;
 import tatukgis.jdk.TGIS_LayerPixel;
-import tatukgis.jdk.TGIS_LayerPixelSubFormat;
 import tatukgis.jdk.TGIS_PixelExportManager;
-import tatukgis.jdk.TGIS_PixelFormat;
-import tatukgis.jdk.TGIS_PixelSubFormat;
 import tatukgis.jdk.TGIS_Point;
 import tatukgis.jdk.TGIS_Shape;
 import tatukgis.jdk.TGIS_Utils;
@@ -175,7 +171,7 @@ public class ViewerUI extends javax.swing.JFrame {
         fcAddLayer.setDialogTitle("Add layer");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Viewer - TatukGIS DK sample");
+        setTitle("Viewer - TatukGIS DK.Java Swing Sample");
         setBackground(new java.awt.Color(255, 255, 255));
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(1000, 800));
@@ -617,6 +613,10 @@ public class ViewerUI extends javax.swing.JFrame {
     }
     
     private void editFile(){
+        if(filePath == null || filePath.isEmpty()){
+            JOptionPane.showMessageDialog(this, "Open a project first.");
+            return;
+        }
         if(edit == null){
             edit = new EditUI(filePath); 
             edit.setVisible(true);
@@ -629,14 +629,12 @@ public class ViewerUI extends javax.swing.JFrame {
     
     private void exportToImage(){
         TGIS_PixelExportManager pem;
+        TGIS_Layer ll;
         TGIS_LayerPixel lp;
         int w,h;
         int dpi;
-        TGIS_LayerPixelSubFormat sf;
         TGIS_ViewerBmp vbmp;
         String path, ext;
-        int sub;
-        int comp;
         TGIS_Extent ex;
         
         ex = GIS.getExtent();
@@ -650,19 +648,24 @@ public class ViewerUI extends javax.swing.JFrame {
         if(returnVal == JFileChooser.APPROVE_OPTION){
             path = fcExport.getSelectedFile().toString();
             switch(fcExport.getFileFilter().getDescription().toUpperCase()){
-                case "BMP": ext = ".bmp"; sub = TGIS_PixelSubFormat.BMP ; comp = TGIS_CompressionType.None ; break;
-                case "JPG": ext = ".jpg"; sub = TGIS_PixelSubFormat.JPEG ; comp = TGIS_CompressionType.JPEG ; break;
-                case "TIF": ext = ".tif"; sub = TGIS_PixelSubFormat.None ; comp = TGIS_CompressionType.PNG ; break;
-                case "PNG": ext = ".png"; sub = TGIS_PixelSubFormat.PNG ; comp = TGIS_CompressionType.None ; break;
-                default: ext = ""; sub= TGIS_PixelSubFormat.None ; comp = TGIS_CompressionType.None ;
+                case "BMP": ext = ".bmp"; break;
+                case "JPG": ext = ".jpg"; break;
+                case "TIF": ext = ".tif"; break;
+                case "PNG": ext = ".png"; break;
+                default: ext = "";
             }
             
-            if(path.lastIndexOf(".") != -1 && path.lastIndexOf(".") != 0)
-                path += ext;            
+            if(getFileExtension(new File(path)).isEmpty())
+                path += ext;
             
-            lp = (TGIS_LayerPixel)TGIS_Utils.GisCreateLayer(path, path);
-            sf = new TGIS_LayerPixelSubFormat(TGIS_PixelFormat.RGB, false, sub, comp, 90);
-            lp.Build(lp.getPath(), false, GIS.getCS(), ex, w, h, sf);
+            ll = TGIS_Utils.GisCreateLayer(path, path);
+            if(!(ll instanceof TGIS_LayerPixel)){
+                JOptionPane.showMessageDialog(this, "Unrecognized file extension");
+                return;
+            }
+            lp = (TGIS_LayerPixel)ll;
+            // formats differ in supported pixel formats, so use the default one
+            lp.Build(lp.getPath(), false, GIS.getCS(), ex, w, h, lp.getDefaultSubFormat());
 
             pem = new TGIS_PixelExportManager(lp);
             vbmp = new TGIS_ViewerBmp();
@@ -810,12 +813,11 @@ public class ViewerUI extends javax.swing.JFrame {
 
     private void miExportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miExportActionPerformed
        
-        if(export == null){
-            export = new ExportUI(GIS); 
-            export.setVisible(true);
-            export.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        }
-        export.setGIS(GIS);
+        // a new window, the list of layers must be up to date
+        if(export != null)
+            export.dispose();
+        export = new ExportUI(GIS);
+        export.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         export.setVisible(true);
         
     }//GEN-LAST:event_miExportActionPerformed
@@ -873,11 +875,11 @@ public class ViewerUI extends javax.swing.JFrame {
     }//GEN-LAST:event_miExitActionPerformed
 
     private void miSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miSearchActionPerformed
-        if(search == null){
-            search = new SearchUI(GIS); 
-            search.setVisible(true);
-            search.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
-        }
+        // a new window, the list of layers must be up to date
+        if(search != null)
+            search.dispose();
+        search = new SearchUI(GIS);
+        search.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         search.setVisible(true);
     }//GEN-LAST:event_miSearchActionPerformed
 

@@ -29,7 +29,7 @@ public class HierarchyUI extends javax.swing.JFrame {
         GIS = new tatukgis.jdk.TGIS_ViewerWnd();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Hierarchy - TatukGIS DK sample");
+        setTitle("Hierarchy - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
 
         btnBuildHierarchy.setText("Build Hierarchy");
@@ -116,8 +116,8 @@ public class HierarchyUI extends javax.swing.JFrame {
 
         list = new TStrings();
 
-        list.Add("Poland/Waters=Lakes;Rivers");
-        list.Add("Poland/Areas=city;Country area");
+        list.Add("Poland\\Waters=Lakes;Rivers");
+        list.Add("Poland\\Areas=city;Country area");
 
         GIS.getHierarchy().ClearGroups();
         GIS.getHierarchy().ParseHierarchy(list, TGIS_ConfigFormat.Ini);

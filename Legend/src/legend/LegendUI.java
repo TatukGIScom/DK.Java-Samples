@@ -85,7 +85,7 @@ public class LegendUI extends javax.swing.JFrame {
         btnLayers = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Legend - TatukGIS DK sample");
+        setTitle("Legend - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
 
         jToolBar1.setFloatable(false);

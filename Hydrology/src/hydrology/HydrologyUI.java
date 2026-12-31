@@ -201,7 +201,7 @@ public class HydrologyUI extends javax.swing.JFrame {
         prgBussy = new javax.swing.JProgressBar();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Hydrology - TatukGIS DK sample");
+        setTitle("Hydrology - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

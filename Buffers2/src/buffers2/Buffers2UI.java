@@ -123,7 +123,7 @@ public class Buffers2UI extends javax.swing.JFrame {
         btnPlus = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Buffer2 - TatukGIS DK sample");
+        setTitle("Buffers2 - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

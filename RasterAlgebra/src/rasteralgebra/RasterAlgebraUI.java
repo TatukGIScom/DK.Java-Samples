@@ -78,7 +78,7 @@ public class RasterAlgebraUI extends javax.swing.JFrame {
         tGIS_ControlLegend1 = new tatukgis.jdk.TGIS_ControlLegend();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("RasterAlgebra - TatukGIS DK sample");
+        setTitle("RasterAlgebra - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 
@@ -349,6 +349,8 @@ public class RasterAlgebraUI extends javax.swing.JFrame {
                                 "Incorrect formula!",
                                 "Error",
                                 JOptionPane.ERROR_MESSAGE);
+                            GIS.InvalidateWholeMap();
+                            return;
                         }
 
                         if(dstTmp.IsGrid()){

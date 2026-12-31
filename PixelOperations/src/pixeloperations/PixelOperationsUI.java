@@ -38,7 +38,7 @@ public class PixelOperationsUI extends javax.swing.JFrame {
         tGIS_ControlLegend1 = new tatukgis.jdk.TGIS_ControlLegend();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("PixelOperations - TatukGIS DK sample");
+        setTitle("PixelOperations - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(816, 750));
 
@@ -145,6 +145,7 @@ public class PixelOperationsUI extends javax.swing.JFrame {
         
         if(GIS.getIsEmpty()) return;
         
+        if (!(GIS.getItems().getItems(0) instanceof TGIS_LayerPixel)) return;
         lp = (TGIS_LayerPixel)GIS.getItems().getItems(0);
         if(chbPixels.isSelected()) {
             lp.setPixelOperationEvent(new TGIS_PixelOperation() {
@@ -218,6 +219,8 @@ public class PixelOperationsUI extends javax.swing.JFrame {
             if(returnVal == JFileChooser.APPROVE_OPTION){
                 String filePath = fc.getSelectedFile().toString();		
                 GIS.Open(filePath);
+                // connect the event to the new layer
+                chbPixelsActionPerformed(evt);
                 GIS.InvalidateWholeMap();
                 GIS.FullExtent();
             }

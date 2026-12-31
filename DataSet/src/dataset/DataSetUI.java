@@ -50,6 +50,11 @@ public class DataSetUI extends javax.swing.JFrame {
                 }
             }
         });
+
+        // start on the first record, as the other platforms do
+        if(table.getRowCount() > 0){
+            table.setRowSelectionInterval(0, 0);
+        }
     }
     
     @SuppressWarnings("unchecked")
@@ -62,7 +67,7 @@ public class DataSetUI extends javax.swing.JFrame {
         table = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("DataSet - TatukGIS DK sample");
+        setTitle("DataSet - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

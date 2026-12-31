@@ -35,7 +35,7 @@ public class ShowHintsUI extends javax.swing.JFrame {
         btnOptions = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("ShowHints - TatukGIS DK sample");
+        setTitle("ShowHint - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

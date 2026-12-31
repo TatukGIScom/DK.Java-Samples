@@ -58,7 +58,7 @@ public class ZoomingUI extends javax.swing.JFrame {
         drag = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Zooming - TatukGIS DK sample");
+        setTitle("Zooming - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

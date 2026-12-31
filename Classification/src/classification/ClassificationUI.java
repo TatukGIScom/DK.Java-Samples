@@ -300,6 +300,17 @@ public class ClassificationUI extends javax.swing.JFrame {
     }
 
     /**
+     * Converts text to a number, returns the default value for a wrong text.
+     */
+    private static int toInt(String text, int def) {
+        try {
+            return Integer.parseInt(text.trim());
+        } catch (NumberFormatException e) {
+            return def;
+        }
+    }
+
+    /**
      * Core classification routine — called whenever any classification parameter
      * changes.  Assembles a fully configured {@link TGIS_ClassificationAbstract}
      * (or its {@link TGIS_ClassificationVector} subclass) and calls
@@ -496,8 +507,8 @@ public class ClassificationUI extends javax.swing.JFrame {
         // --- Vector-only parameters ---
         if(classifier instanceof TGIS_ClassificationVector){
             classifier_vec = (TGIS_ClassificationVector) classifier;
-            classifier_vec.setStartSize(Integer.parseInt(tbStartSize.getText()));  // Min symbol size
-            classifier_vec.setEndSize(Integer.parseInt(tbEndSize.getText()));      // Max symbol size
+            classifier_vec.setStartSize(toInt(tbStartSize.getText(), 1));  // Min symbol size
+            classifier_vec.setEndSize(toInt(tbEndSize.getText(), 100));      // Max symbol size
             classifier_vec.setClassIdField(class_id_field);                        // Field to store class IDs
 
             // Render type: how the classification is visualised per class
@@ -596,7 +607,7 @@ public class ClassificationUI extends javax.swing.JFrame {
         GIS_Legend = new tatukgis.jdk.TGIS_ControlLegend();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Classification - TatukGIS DK sample");
+        setTitle("Classification - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

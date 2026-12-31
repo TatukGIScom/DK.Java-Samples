@@ -177,11 +177,12 @@ public class GeoCoding extends javax.swing.JFrame {
         toLabel = new javax.swing.JLabel();            // Label for tfAddrTo
         tfAddrTo = new javax.swing.JTextField();       // End address input
         btnRoute = new javax.swing.JButton();          // Find shortest route
+        chkbxOnline = new javax.swing.JCheckBox();     // Toggle local data / OSM online services
         jScrollPane1 = new javax.swing.JScrollPane();  // Scrollable container for taRoute
         taRoute = new javax.swing.JEditorPane();       // Read-only turn-by-turn directions
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("GeoCoding - TatukGIS DK sample");
+        setTitle("GeoCoding - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 
@@ -224,6 +225,13 @@ public class GeoCoding extends javax.swing.JFrame {
             }
         });
 
+        chkbxOnline.setText("Use online services");
+        chkbxOnline.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                chkbxOnlineActionPerformed(evt);
+            }
+        });
+
         taRoute.setEditable(false);
         jScrollPane1.setViewportView(taRoute);
 
@@ -244,6 +252,7 @@ public class GeoCoding extends javax.swing.JFrame {
                                 .addComponent(btnResolve)
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(toLabel)
+                                    .addComponent(chkbxOnline)
                                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                         .addComponent(fromLabel)
                                         .addComponent(sldrHighway, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -277,6 +286,8 @@ public class GeoCoding extends javax.swing.JFrame {
                 .addComponent(tfAddrTo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnRoute)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(chkbxOnline)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 316, Short.MAX_VALUE)
                 .addContainerGap())
@@ -452,8 +463,10 @@ public class GeoCoding extends javax.swing.JFrame {
         // Parse returns the number of matches; r is the last valid array index.
         // Append "???" if no match was found.
         r = geoObj.Parse(tfAddrFrom.getText()) - 1;
-        if (r <= 0) {
+        if (r < 0) {
             tfAddrFrom.setText(tfAddrFrom.getText() + " ???");
+            GIS.InvalidateWholeMap();
+            return;
         }
 
         for (i = 0; i <= r; i++)
@@ -494,6 +507,16 @@ public class GeoCoding extends javax.swing.JFrame {
         GIS.Unlock();
 
     }//GEN-LAST:event_btnResolveActionPerformed
+
+    /**
+     * Toggles between local-data geocoding/routing and OSM online services.
+     * OSMGeocoding queries the OpenStreetMap Nominatim service and OSMRouting
+     * uses the OSRM routing service; both require an internet connection.
+     */
+    private void chkbxOnlineActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkbxOnlineActionPerformed
+        geoObj.setOSMGeocoding(chkbxOnline.isSelected());
+        rtrObj.setOSMRouting(chkbxOnline.isSelected());
+    }//GEN-LAST:event_chkbxOnlineActionPerformed
 
     /**
      * Application entry point.
@@ -540,6 +563,7 @@ public class GeoCoding extends javax.swing.JFrame {
     private javax.swing.JLabel PrefHighwayLabel;        // "Prefer highway" label
     private javax.swing.JButton btnResolve;             // Resolve start address button
     private javax.swing.JButton btnRoute;               // Find route button
+    private javax.swing.JCheckBox chkbxOnline;          // Toggle local data / OSM online services
     private javax.swing.JLabel fromLabel;               // "From" label
     private javax.swing.JPanel jPanel1;                 // Right-hand controls panel
     private javax.swing.JScrollPane jScrollPane1;       // Scrollable wrapper for taRoute

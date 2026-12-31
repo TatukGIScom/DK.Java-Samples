@@ -62,6 +62,10 @@ public class ExportUI extends javax.swing.JFrame {
                 cbLayer.addItem(ll.getName());
         }
         
+        if(cbLayer.getItemCount() == 0){
+            btnOk.setEnabled(false); // only vector layers can be exported
+            return;
+        }
         cbLayer.setSelectedIndex(0);
         cbShape.setSelectedIndex(0);
         rbWhole.setSelected(true);
@@ -99,6 +103,7 @@ public class ExportUI extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Export");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
+        setResizable(false);
 
         lbLayer.setText("Select layer to import from");
 
@@ -251,7 +256,7 @@ public class ExportUI extends javax.swing.JFrame {
             else if(ext.toLowerCase().contains("dxf"))
                 lv = new TGIS_LayerDXF();
             else if(ext.toLowerCase().contains("ttkls"))
-                lv = (TGIS_LayerVector)TGIS_Utils.GisCreateLayer("", fcExport.getSelectedFile().getName());
+                lv = (TGIS_LayerVector)TGIS_Utils.GisCreateLayer("", fcExport.getSelectedFile().getAbsolutePath());
             else{
                 JOptionPane.showMessageDialog(this,
                     "Unrecognized file extension",

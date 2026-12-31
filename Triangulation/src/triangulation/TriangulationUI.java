@@ -124,7 +124,7 @@ public class TriangulationUI extends javax.swing.JFrame {
         tGIS_ControlLegend1 = new tatukgis.jdk.TGIS_ControlLegend();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Triangulation - TatukGIS DK sample");
+        setTitle("Triangulation - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 
@@ -134,6 +134,7 @@ public class TriangulationUI extends javax.swing.JFrame {
             }
         });
 
+        rdbtnVoronoi.setSelected(true);
         rdbtnVoronoi.setText("Voronoi");
         rdbtnVoronoi.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

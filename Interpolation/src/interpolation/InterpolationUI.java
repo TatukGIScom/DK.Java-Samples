@@ -190,7 +190,7 @@ public class InterpolationUI extends javax.swing.JFrame {
         rbSplines = new javax.swing.JRadioButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Interpolation - TatukGIS DK sample");
+        setTitle("Interpolation - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setPreferredSize(new java.awt.Dimension(600, 450));
         setSize(new java.awt.Dimension(600, 450));
@@ -389,7 +389,7 @@ public class InterpolationUI extends javax.swing.JFrame {
                 // Apply a three-stop colour ramp across the full value range.
                 // Blue (low) -> Lime (mid) -> Red (high)
                 dst.GenerateRamp(clr, TGIS_Color.getLime(), TGIS_Color.getRed(),
-                        dst.getMinHeight(), (dst.getMaxHeight() - dst.getMinHeight()) / 2,
+                        dst.getMinHeight(), (dst.getMaxHeight() + dst.getMinHeight()) / 2,
                         dst.getMaxHeight(), false,
                         (dst.getMaxHeight() - dst.getMinHeight()) / 100.0,
                         (dst.getMaxHeight() - dst.getMinHeight()) / 10.0,

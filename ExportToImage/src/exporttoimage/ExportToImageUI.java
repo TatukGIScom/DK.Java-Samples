@@ -120,7 +120,7 @@ public class ExportToImageUI extends javax.swing.JFrame {
         rbGrid = new javax.swing.JRadioButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("ExportToImage - TatukGIS DK sample");
+        setTitle("ExportToImage - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setPreferredSize(new java.awt.Dimension(600, 500));
         setSize(new java.awt.Dimension(600, 500));
@@ -534,11 +534,11 @@ public class ExportToImageUI extends javax.swing.JFrame {
 
         // ImportLayer resamples lstp (source layer) into lpx (output file):
         //   lstp              - source TGIS_LayerPixel to read pixel data from
-        //   lstp.getExtent()  - full geographic coverage of the source
+        //   FExtent           - geographic area chosen by the user
         //   lstp.getCS()      - coordinate system, ensuring correct spatial referencing
         //   PixWidth/PixHeight - desired output raster dimensions in pixels (rounded)
         //   c                 - sub-format descriptor (bit depth, compression, etc.)
-        lpx.ImportLayer(lstp, lstp.getExtent(), lstp.getCS(), Math.round((float) PixWidth), Math.round((float) PixHeight ), c);
+        lpx.ImportLayer(lstp, FExtent, lstp.getCS(), Math.round((float) PixWidth), Math.round((float) PixHeight ), c);
         JOptionPane.showMessageDialog(null, "Done!", "File exported", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_btnExportActionPerformed
 
@@ -590,7 +590,7 @@ public class ExportToImageUI extends javax.swing.JFrame {
         int i, j;
         TGIS_Layer la;
         double density;   // Pixel density (px/map-unit) of the best layer found
-        double density0;  // Density of the previously examined layer
+        double density0;  // Highest density found so far, for the comparison
         double density1;  // Density of the current layer being examined
         int widthpix;     // Computed output width in pixels
         double ext_delta; // Ratio: export extent width / best-layer extent width
@@ -615,9 +615,9 @@ public class ExportToImageUI extends javax.swing.JFrame {
                 if (density1 > density0)
                 {
                     density = density1;
+                    density0 = density1;
                     j = i;  // Remember the index of the highest-density layer
                 }
-                density0 = density1;
             }
         }
 

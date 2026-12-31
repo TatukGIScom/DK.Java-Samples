@@ -120,7 +120,7 @@ public class AddLayerUI extends javax.swing.JFrame {
         cbxDragging = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("AddLayer - TatukGIS DK sample");
+        setTitle("AddLayer - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

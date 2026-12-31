@@ -149,7 +149,7 @@ public class PixelFiltersUI extends javax.swing.JFrame {
         lblMaskSizeValue = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("PixelFilters - TatukGIS DK Sample");
+        setTitle("PixelFilters - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(788, 394));
 
@@ -485,7 +485,7 @@ public class PixelFiltersUI extends javax.swing.JFrame {
                       mask = TGIS_PixelFilterMaskType.LineDetectorLeftDiagonal ;
                       break;
                     case 23 :
-                      mask = TGIS_PixelFilterMaskType.LineDetectorHorizontal ;
+                      mask = TGIS_PixelFilterMaskType.LineDetectorRightDiagonal ;
                       break;
                     default : 
                       mask = 0;

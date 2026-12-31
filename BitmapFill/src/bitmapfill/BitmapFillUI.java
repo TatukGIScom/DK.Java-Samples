@@ -259,7 +259,7 @@ public class BitmapFillUI extends javax.swing.JFrame {
         GIS = new tatukgis.jdk.TGIS_ViewerWnd();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("BitmapFill - TatukGIS DK sample");
+        setTitle("BitmapFill - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
 
         jToolBar1.setFloatable(false);

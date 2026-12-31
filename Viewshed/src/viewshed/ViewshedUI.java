@@ -153,7 +153,7 @@ public class ViewshedUI extends javax.swing.JFrame {
         lInfo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Viewshed - TatukGIS DK sample");
+        setTitle("Viewshed - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
 
         GIS.setMode(tatukgis.jdk.TGIS_ViewerMode.UserDefined);
@@ -506,7 +506,7 @@ public class ViewshedUI extends javax.swing.JFrame {
         
         if(lViewshed != null && lViewshed.Locate(ptg, cl, vals, transp)) {
             if(vals.Value[0] != lViewshed.getNoDataValue()) {
-                str = str + "Frequancy: " + vals.Value[0] ;
+                str = str + "Frequency: " + vals.Value[0] ;
             }
         }
         if(lAGL != null && lAGL.Locate(ptg, cl, vals, transp)) {

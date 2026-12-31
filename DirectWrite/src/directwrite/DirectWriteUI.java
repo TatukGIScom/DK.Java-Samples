@@ -29,21 +29,11 @@ public class DirectWriteUI extends javax.swing.JFrame {
         initOwn();
     }
 
-    /** Finds the next unused Shapes{n} directory number and creates it as the output destination. */
+    /** Finds the next unused Shapes{n} directory number; the directory is created by the Build step. */
     private void initOwn(){
         number = 0;
-        exists = true;
-        
-        while(exists){
-            file = new File("Shapes" + number);
-            if(file.exists()) {
-                number++;
-            } else {
-                exists = false;
-            }
-        }
-        
-        file.mkdirs();
+        while (new File("Shapes" + number).exists())
+            number++;
     }
 
     /**
@@ -69,7 +59,7 @@ public class DirectWriteUI extends javax.swing.JFrame {
         jSeparator5 = new javax.swing.JToolBar.Separator();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("DirectWrite - TatukGIS DK sample");
+        setTitle("DirectWrite - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
             setSize(new java.awt.Dimension(800, 600));
 
@@ -169,11 +159,10 @@ public class DirectWriteUI extends javax.swing.JFrame {
         btnImportLayer.setEnabled(true);
 
         
-        if(file.exists()){
+        // use a new directory for each run
+        while (new File("Shapes" + number).exists())
             number++;
-            file = new File("Shapes" + number);
-            file.mkdirs();
-        }
+        new File("Shapes" + number).mkdirs();
         lv = new TGIS_LayerSHP();
         try{
             lv.Build(   "Shapes"+ number +"/build.shp", 
@@ -390,7 +379,5 @@ public class DirectWriteUI extends javax.swing.JFrame {
     private javax.swing.JToolBar.Separator jSeparator5;
     private javax.swing.JToolBar jToolBar1;
     // End of variables declaration//GEN-END:variables
-    private boolean exists;
     private int number;
-    private File file; 
 }

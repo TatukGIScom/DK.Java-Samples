@@ -51,8 +51,9 @@ public class FieldRulesUI extends javax.swing.JFrame {
         btnReadrules = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("FieldRules - TatukGIS DK sample");
+        setTitle("FieldRules - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
+        setResizable(false);
 
             btnAddField.setText("Add field");
             btnAddField.addActionListener(new java.awt.event.ActionListener() {
@@ -201,7 +202,14 @@ public class FieldRulesUI extends javax.swing.JFrame {
         fld.setRules(r);
 
         shp = lv.GetShape(1);
-        shp.SetField("name", "");
+        try {
+            // the empty value violates the "Required" rule - SetField raises an exception
+            shp.SetField("name", "");
+        }
+        catch (Exception ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(), "SetField exception",
+                                                      javax.swing.JOptionPane.WARNING_MESSAGE);
+        }
 
         attr.ShowShape(shp);
 
@@ -275,6 +283,11 @@ public class FieldRulesUI extends javax.swing.JFrame {
 
     private void btnReadrulesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReadrulesActionPerformed
             TGIS_Shape shp;
+
+            if (!new java.io.File("myrules" + GIS_FLDX_EXT).exists()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Save the rules first.");
+                return ;
+            }
 
             TGIS_FieldRulesOperations.ParseFldx("myrules" + GIS_FLDX_EXT, lv);
 

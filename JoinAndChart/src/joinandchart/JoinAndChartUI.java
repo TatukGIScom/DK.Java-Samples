@@ -48,7 +48,7 @@ public class JoinAndChartUI extends javax.swing.JFrame {
         ll.getParams().getLabels().setOutlineWidth(0);
         ll.getParams().getLabels().getFont().setColor(TGIS_Color.getWhite());
         ll.getParams().getLabels().setColor(TGIS_Color.getBlack());
-        ll.getParams().getLabels().setPosition(TGIS_LabelPosition.MiddleCenter);
+        ll.getParams().getLabels().setPosition((1 << TGIS_LabelPosition.MiddleCenter) | (1 << TGIS_LabelPosition.Flow));
         
         GIS.Add(ll);
         GIS.FullExtent();
@@ -73,7 +73,7 @@ public class JoinAndChartUI extends javax.swing.JFrame {
         cbStyle = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("JoinAndChart - TatukGIS DK sample");
+        setTitle("JoinAndChart - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

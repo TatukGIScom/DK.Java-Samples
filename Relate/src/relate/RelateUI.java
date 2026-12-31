@@ -36,7 +36,7 @@ public class RelateUI extends javax.swing.JFrame {
         TGIS_LayerVector ll;
         GIS.Open(TGIS_Utils.GisSamplesDataDirDownload() + "/Samples/Topology/topology2.shp");
 
-        for(i = 0; i < GIS.getItems().getCount() - 1; i++){
+        for(i = 0; i < GIS.getItems().getCount(); i++){
             ll = (TGIS_LayerVector)GIS.getItems().getItems(i);
             ll.getParamsList().Add();
             ll.getParams().setStyle("selected");
@@ -62,7 +62,7 @@ public class RelateUI extends javax.swing.JFrame {
         info = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Relate - TatukGIS DK sample");
+        setTitle("Relate - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setMinimumSize(new java.awt.Dimension(800, 600));
 
@@ -196,7 +196,7 @@ public class RelateUI extends javax.swing.JFrame {
             shpA = shp;
             shpA.getParams().getArea().setColor(TGIS_Color.getBlue());
             shpA.getParams().getLabels().setValue("Shape A");
-            shpA.getParams().getLabels().setPosition(TGIS_LabelPosition.UpLeft);
+            shpA.getParams().getLabels().setPosition(1 << TGIS_LabelPosition.UpLeft);
             shpA.Invalidate();
             shapeASelected.setText("Selected");
         }
@@ -212,7 +212,7 @@ public class RelateUI extends javax.swing.JFrame {
             shpB = shp;
             shpB.getParams().getArea().setColor(TGIS_Color.getRed());
             shpB.getParams().getLabels().setValue("Shape B");
-            shpB.getParams().getLabels().setPosition(TGIS_LabelPosition.UpLeft);
+            shpB.getParams().getLabels().setPosition(1 << TGIS_LabelPosition.UpLeft);
             shpB.Invalidate();
             shapeBSelected.setText("Selected");
         }

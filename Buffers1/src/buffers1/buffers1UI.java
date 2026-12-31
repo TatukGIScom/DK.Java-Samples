@@ -100,7 +100,7 @@ public class buffers1UI extends javax.swing.JFrame {
         btnPlus = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Buffers1 - TatukGIS DK sample");
+        setTitle("Buffers1 - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 
@@ -257,7 +257,8 @@ public class buffers1UI extends javax.swing.JFrame {
         // Convert screen pixels to map (geographic) coordinates
         ptg = GIS.ScreenToMap(new TPoint(evt.getX(), evt.getY()));
         // Find the shape nearest to the click within 5 pixels of tolerance
-        shp = (TGIS_Shape)GIS.Locate(ptg, 5/GIS.getZoom());
+        // search only the source layer, a shape of the buffer layer lies on top of it
+        shp = ((TGIS_LayerVector)GIS.getItems().getItems(0)).Locate(ptg, 5/GIS.getZoom());
         if(shp != null){
             if(shp.getIsSelected() == false){
                 shp_id = (int)shp.getUid();  // store the Uid for later buffer computation

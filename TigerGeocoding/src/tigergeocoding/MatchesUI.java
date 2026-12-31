@@ -52,6 +52,7 @@ public class MatchesUI extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Found matches");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
+        setResizable(false);
 
         taMatches.setColumns(20);
         taMatches.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N

@@ -81,7 +81,7 @@ public class EncodeUI extends javax.swing.JFrame {
         jSeparator4 = new javax.swing.JToolBar.Separator();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Encode - TatukGIS DK sample");
+        setTitle("Encode - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 
@@ -169,7 +169,7 @@ public class EncodeUI extends javax.swing.JFrame {
         ll = new TGIS_LayerSHP();
         ll.setPath(TGIS_Utils.GisSamplesDataDirDownload() + "/World/WorldDCW/world.shp");
         ll.setName("base");
-        ll.getParams().getLabels().setField("NAME");
+        ll.getParams().getLabels().setField("LABEL");
         GIS.Add(ll);
         GIS.FullExtent();
 
@@ -202,16 +202,21 @@ public class EncodeUI extends javax.swing.JFrame {
     /** Opens the encoded shapefile with the read event wired so the XOR cipher is reversed on every read.  Layer is tinted green. */
     private void btnOpenEncodedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOpenEncodedActionPerformed
         TGIS_LayerSHP ll;
-        
+
+        if (!new java.io.File("encoded.shp").exists()) {
+            JOptionPane.showMessageDialog(this, "Encode the layer first");
+            return;
+        }
+
         GIS.Close();
-                
+
         
         ll = new TGIS_LayerSHP();
         ll.setPath("encoded.shp");
         ll.setName("encoded");
         ll.setReadEvent(read);
         ll.setWriteEvent(write);
-        ll.getParams().getLabels().setField("NAME");
+        ll.getParams().getLabels().setField("LABEL");
         ll.getParams().getArea().setColor(TGIS_Color.getGreen());
         GIS.Add(ll);
 

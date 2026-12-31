@@ -107,7 +107,7 @@ public class HelloDKUI extends javax.swing.JFrame {
         btnSelect = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("HelloDK - TatukGIS DK sample");
+        setTitle("HelloDK - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(900, 600));
 
@@ -284,6 +284,7 @@ public class HelloDKUI extends javax.swing.JFrame {
 
         // Retrieve the world layer - its name is derived from the filename ('world')
         lv = (TGIS_LayerVector)GIS.Get("world");
+        if (lv == null) return ;
 
         // Clear any previous selection on the world layer before applying the new one
         lv.DeselectAll();

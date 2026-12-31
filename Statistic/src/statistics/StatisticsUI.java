@@ -64,8 +64,6 @@ public class StatisticsUI extends javax.swing.JFrame {
     private void initComponents() {
 
         GIS = new tatukgis.jdk.TGIS_ViewerWnd();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTree1 = new javax.swing.JTree();
         jToolBar1 = new javax.swing.JToolBar();
         btnFullExtent = new javax.swing.JButton();
         btnZoomIN = new javax.swing.JButton();
@@ -77,14 +75,9 @@ public class StatisticsUI extends javax.swing.JFrame {
         jSeparator3 = new javax.swing.JToolBar.Separator();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Statistics - TatukGIS DK sample");
+        setTitle("Statistic - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
             setSize(new java.awt.Dimension(800, 600));
-
-            jScrollPane1.setViewportView(jTree1);
-
-            GIS.add(jScrollPane1);
-            jScrollPane1.setBounds(490, 150, 77, 363);
 
             jToolBar1.setRollover(true);
 
@@ -234,11 +227,9 @@ public class StatisticsUI extends javax.swing.JFrame {
     private javax.swing.JButton btnZoomOut;
     private javax.swing.JComboBox<String> cbLabel;
     private javax.swing.JComboBox<String> cbStatistic;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JToolBar.Separator jSeparator1;
     private javax.swing.JToolBar.Separator jSeparator2;
     private javax.swing.JToolBar.Separator jSeparator3;
     private javax.swing.JToolBar jToolBar1;
-    private javax.swing.JTree jTree1;
     // End of variables declaration//GEN-END:variables
 }

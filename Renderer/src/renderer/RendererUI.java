@@ -71,7 +71,7 @@ public class RendererUI extends javax.swing.JFrame {
         btnDrag = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Renderer - TatukGIS DK sample");
+        setTitle("Renderer - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

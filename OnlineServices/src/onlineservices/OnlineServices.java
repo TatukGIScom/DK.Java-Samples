@@ -252,7 +252,7 @@ public class OnlineServices extends javax.swing.JFrame {
         tblRoutingDir = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("OnlineServices - TatukGIS DK sample");
+        setTitle("OnlineServices - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setPreferredSize(new java.awt.Dimension(1113, 640));
         setSize(new java.awt.Dimension(800, 600));
@@ -856,6 +856,8 @@ public class OnlineServices extends javax.swing.JFrame {
                 
                 GIS.Unlock();
             }
+            else
+                JOptionPane.showMessageDialog(this, "Route not found.");
     }//GEN-LAST:event_btnRoutingMouseClicked
 
     private boolean tryConvertToInt32(String _str, int[] _val)
@@ -930,7 +932,12 @@ public class OnlineServices extends javax.swing.JFrame {
 
         if (lrtg == null) return;
         
-        TGIS_Shape shp = lrtg.GetShape(shpList.get(tblRoutingDir.getSelectedRow()));
+        int row = tblRoutingDir.getSelectedRow();
+        if (row < 0 || row >= shpList.size()) return;
+
+        TGIS_Shape shp = lrtg.GetShape(shpList.get(row));
+        if (shp == null) return;
+
         GIS.setVisibleExtent(resizeExtent(shp.getProjectedExtent(), 500.0d));      
     }//GEN-LAST:event_tblRoutingDirMouseClicked
 

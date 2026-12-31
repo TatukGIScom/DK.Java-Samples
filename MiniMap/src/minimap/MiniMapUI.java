@@ -76,7 +76,8 @@ public class MiniMapUI extends javax.swing.JFrame {
         });
         GIS.Unlock();
         GISm.Unlock();
-        minimapRefresh();
+        // fill the extent labels and draw the minimap rectangle at startup
+        doVisibleExtentChange();
     }
     
     /**
@@ -104,7 +105,7 @@ public class MiniMapUI extends javax.swing.JFrame {
         GIS = new tatukgis.jdk.TGIS_ViewerWnd();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("MiniMap - TatukGIS DK sample");
+        setTitle("MiniMap - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

@@ -67,7 +67,7 @@ public class SplitByArcUI extends javax.swing.JFrame {
         GIS = new tatukgis.jdk.TGIS_ViewerWnd();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("SplitByArc - TatukGIS DK sample");
+        setTitle("SplitbyArc - TatukGIS DK.Java Swing Sample");
         setFocusableWindowState(false);
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));

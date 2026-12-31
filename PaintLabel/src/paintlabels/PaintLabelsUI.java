@@ -22,14 +22,19 @@ public class PaintLabelsUI extends javax.swing.JFrame {
         ll = new TGIS_LayerSHP();
         ll.setPath(TGIS_Utils.GisSamplesDataDirDownload() + "/World/Countries/USA/States/California/Counties.shp");
         ll.setName("counties");
-        ll.getParams().getLabels().setPosition(TGIS_LabelPosition.MiddleCenter | TGIS_LabelPosition.Flow );
+        ll.getParams().getLabels().setPosition((1 << TGIS_LabelPosition.MiddleCenter) | (1 << TGIS_LabelPosition.Flow));
         ll.addPaintShapeLabelEvent(new TGIS_ShapeEvent() {
             @Override
             public void Invoke(Object o, TGIS_ShapeEventArgs tgs) {
                 TGIS_Shape shape = tgs.getShape();
                 
                 //Java is not supporting underlining on Font type
-                shape.getLayer().getParams().getLabels().setValue("My:<BR><B>" + shape.GetField("NAME") + "</B><BR><U>" + shape.GetField("POPULATION").toString() + "</U>");
+                // format the population like the other ports (no ".0" suffix)
+                Object pop = shape.GetField("POPULATION");
+                String pop_str = (pop instanceof Number)
+                                 ? new java.text.DecimalFormat("0.##").format(pop)
+                                 : String.valueOf(pop);
+                shape.getLayer().getParams().getLabels().setValue("My:<BR><B>" + shape.GetField("NAME") + "</B><BR><U>" + pop_str + "</U>");
                 shape.DrawLabel();
             }
         });
@@ -53,7 +58,7 @@ public class PaintLabelsUI extends javax.swing.JFrame {
         btnZoomOut = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("PaintLabels - TatukGIS DK sample");
+        setTitle("PaintLabel - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

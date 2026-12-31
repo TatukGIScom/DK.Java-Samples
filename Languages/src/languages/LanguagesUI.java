@@ -4,6 +4,7 @@ import java.awt.Toolkit;
 import tatukgis.jdk.TGIS_Color;
 import tatukgis.jdk.TGIS_FieldType;
 import tatukgis.jdk.TGIS_LabelAlignment;
+import tatukgis.jdk.TGIS_LabelPosition;
 import tatukgis.jdk.TGIS_LayerVector;
 import tatukgis.jdk.TGIS_Point;
 import tatukgis.jdk.TGIS_Shape;
@@ -25,6 +26,7 @@ public class LanguagesUI extends javax.swing.JFrame {
         ll = new TGIS_LayerVector();
         ll.setName("points");
         ll.getParams().getLabels().setFontName("Arial Unicode MS");
+        ll.getParams().getLabels().setPosition(1 << TGIS_LabelPosition.UpLeft);
         ll.getParams().getLabels().setAllocator(false);
         
         GIS.Add(ll);
@@ -38,7 +40,7 @@ public class LanguagesUI extends javax.swing.JFrame {
         ll = new TGIS_LayerVector();
         ll.setName("lines");
         ll.AddField("name", TGIS_FieldType.String,256,0);
-        ll.getParams().getLabels().setAlignment(TGIS_LabelAlignment.Center);
+        ll.getParams().getLabels().setAlignment(TGIS_LabelAlignment.Follow);
         ll.getParams().getLabels().setColor(TGIS_Color.getBlack());
         ll.getParams().getLabels().getFont().setSize(12);
         ll.getParams().getLabels().getFont().setColor(TGIS_Color.getBlack());
@@ -57,7 +59,10 @@ public class LanguagesUI extends javax.swing.JFrame {
         shp.AddPoint(new TGIS_Point(180, -90));
         
         GIS.FullExtent();
+        // "English" is already selected, so selecting it again fires no event;
+        // set the labels of the initial language directly
         cbLanguage.setSelectedItem("English");
+        cbLanguageActionPerformed(null);
     }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -67,7 +72,7 @@ public class LanguagesUI extends javax.swing.JFrame {
         cbLanguage = new javax.swing.JComboBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Languages - TatukGIS DK sample");
+        setTitle("Languages - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 
@@ -122,10 +127,10 @@ public class LanguagesUI extends javax.swing.JFrame {
                 break;
         }
         ll = (TGIS_LayerVector)GIS.Get("points");
-        ll.getParams().getLabels().setValue(text + "1");
+        ll.getParams().getLabels().setValue(text + " 1");
         
         ll = (TGIS_LayerVector)GIS.Get("lines");
-        ll.getParams().getLabels().setValue(text + "2");
+        ll.getParams().getLabels().setValue(text + " 2");
 
         GIS.InvalidateWholeMap();
     }//GEN-LAST:event_cbLanguageActionPerformed

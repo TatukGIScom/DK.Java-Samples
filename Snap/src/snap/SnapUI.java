@@ -48,7 +48,7 @@ public class SnapUI extends javax.swing.JFrame {
         shpPolice.getParams().getMarker().setSize(-13);
         shpPolice.getParams().getLabels().setOutlineWidth(0);
         shpPolice.getParams().getLabels().setPattern(TGIS_BrushStyle.Clear);
-        shpPolice.getParams().getLabels().setPosition(TGIS_LabelPosition.DownCenter);
+        shpPolice.getParams().getLabels().setPosition(1 << TGIS_LabelPosition.DownCenter);
         shpPolice.getParams().getLabels().setValue("112");    
         
         tmrWithSnapping_Tick = new ActionListener() {
@@ -129,7 +129,7 @@ public class SnapUI extends javax.swing.JFrame {
         GIS = new tatukgis.jdk.TGIS_ViewerWnd();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Snap - TatukGIS DK sample");
+        setTitle("Snap - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
 
         btnWith.setText("Start with snapping");

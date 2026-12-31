@@ -9,6 +9,8 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import tatukgis.jdk.TGIS_BrushStyle;
 import tatukgis.jdk.TGIS_Color;
+import tatukgis.jdk.TGIS_EditorHelper;
+import tatukgis.jdk.TGIS_EditorModeEx;
 import tatukgis.jdk.TGIS_Layer;
 import tatukgis.jdk.TGIS_LayerVector;
 import tatukgis.jdk.TGIS_PenStyle;
@@ -17,25 +19,53 @@ import tatukgis.jdk.TGIS_Shape;
 import tatukgis.jdk.TGIS_ShapeType;
 import tatukgis.jdk.TGIS_Utils;
 import tatukgis.jdk.TGIS_ViewerMode;
+import tatukgis.rtl.TGetStrProc;
 import tatukgis.rtl.TNotifyEvent;
 import tatukgis.rtl.TPoint;
 
+/**
+ * SimpleEdit sample - vector shape editing.
+ *
+ * What the sample shows:
+ *   - Editing vertices, creating and deleting shapes, undo and redo, snapping, styles of the editor
+ *   - Drawing tools: lines, rectangles, circles, arcs, Bezier curves and NURBS paths (see ToolsUI)
+ *   - Reshape, split, trim and extend of an existing shape
+ *   - Next point at a locked distance, angle, X, Y, parallel or perpendicular to a segment
+ *
+ * To try the drawing tools: select a shape, press "Editor Tools" and choose a tool. Enter ends a NURBS path or
+ * the line drawn by Reshape and Split, Esc drops it, Undo removes its last point.
+ */
 public class SimpleEditUI extends javax.swing.JFrame {
 
     public SimpleEditUI() {
         initComponents();
         initOwn();
         initButtons();
+        btnAddShape.setEnabled(false);
+        updateUndo();
     }
     
     private void initButtons(){
+        btnZoom.setSelected(false);
+        btnDrag.setSelected(false);
+        btnSelect.setSelected(false);
+        btnEdit.setSelected(false);
         btnEdit.setEnabled(false);
         btnRevert.setEnabled(false);
         btnDelete.setEnabled(false);
         btnWinding.setEnabled(false);
-        btnAddShape.setEnabled(false);
-        btnUndo.setEnabled(false);
-        btnRedo.setEnabled(false);
+        btnEditorTools.setEnabled(false);
+    }
+
+    private void updateUndo(){
+        // points of an unfinished curve are not known to the editor, but can be removed
+        btnUndo.setEnabled(GIS.getEditor().getCanUndo() || oEditorHelper.getDrawingTool() != null);
+        btnRedo.setEnabled(GIS.getEditor().getCanRedo());
+    }
+
+    private void showInfo(TGIS_Shape _shp){
+        if (info != null && info.isVisible())
+            info.showInfo(_shp);
     }
     
     private void initOwn(){
@@ -43,6 +73,18 @@ public class SimpleEditUI extends javax.swing.JFrame {
         int i;
         
         GIS.Open(TGIS_Utils.GisSamplesDataDirDownload() + "/Samples/SimpleEdit/SimpleEdit.ttkproject");
+
+        tools = new ToolsUI();
+        oEditorHelper = new TGIS_EditorHelper(GIS);
+        oEditorHelper.setNotifyAction(new TGetStrProc() {
+                    @Override
+                    public void Invoke(String _prompt) {
+                        tools.notifyAction(_prompt);
+                        updateUndo();
+                    }
+                });
+        tools.setEditorHelper(oEditorHelper);
+
         for ( i = 0 ; i < GIS.getItems().getCount() ; i++){
             ll = (TGIS_Layer)GIS.getItems().getItems(i);
             if ( ll instanceof TGIS_LayerVector){
@@ -54,7 +96,7 @@ public class SimpleEditUI extends javax.swing.JFrame {
             cbLayer.setSelectedIndex(0);
         }
         
-        for ( i = 0 ; i < GIS.getItems().getCount() - 1 ; i++){
+        for ( i = 0 ; i < GIS.getItems().getCount() ; i++){
             ll = (TGIS_Layer)GIS.getItems().getItems(i);
             if ( ll instanceof TGIS_LayerVector){
                 cbSnapping.addItem(ll.getName());
@@ -67,8 +109,7 @@ public class SimpleEditUI extends javax.swing.JFrame {
         GIS.setOnEditorChange(new TNotifyEvent() {
                     @Override
                     public void Invoke(Object o) {
-                        btnRedo.setEnabled(GIS.getEditor().getCanRedo());
-                        btnUndo.setEnabled(GIS.getEditor().getCanUndo());
+                        updateUndo();
                     }
                 });
         
@@ -88,6 +129,9 @@ public class SimpleEditUI extends javax.swing.JFrame {
                         ll.setActive(true);
                     else
                         ll.setActive(i == cbLayer.getSelectedIndex());
+
+                    if(ll.getActive())
+                        oEditorHelper.setLayer(ll);
                 }
 
                 btnAddShape.setEnabled(cbLayer.getSelectedIndex() != 0);
@@ -129,6 +173,7 @@ public class SimpleEditUI extends javax.swing.JFrame {
         btnRevert = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
         btnWinding = new javax.swing.JButton();
+        btnEditorTools = new javax.swing.JToggleButton();
         jSeparator6 = new javax.swing.JToolBar.Separator();
         btnInfo = new javax.swing.JButton();
         btnAutocenter = new javax.swing.JToggleButton();
@@ -137,7 +182,7 @@ public class SimpleEditUI extends javax.swing.JFrame {
         jSeparator8 = new javax.swing.JToolBar.Separator();
         cbSnapping = new javax.swing.JComboBox<>();
 
-        addPartMnu.setName("Add part"); // NOI18N
+        addPartMnu.setText("Add part");
         addPartMnu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 addPartMnuActionPerformed(evt);
@@ -145,6 +190,7 @@ public class SimpleEditUI extends javax.swing.JFrame {
         });
         popUpMnu.add(addPartMnu);
 
+        deletePartMnu.setText("Delete part");
         deletePartMnu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 deletePartMnuActionPerformed(evt);
@@ -153,7 +199,7 @@ public class SimpleEditUI extends javax.swing.JFrame {
         popUpMnu.add(deletePartMnu);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("SimpleEdit - TatukGIS DK sample");
+        setTitle("SimpleEdit - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
             setSize(new java.awt.Dimension(1000, 600));
             addWindowListener(new java.awt.event.WindowAdapter() {
@@ -165,6 +211,9 @@ public class SimpleEditUI extends javax.swing.JFrame {
             GIS.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
                 public void mouseMoved(java.awt.event.MouseEvent evt) {
                     GISMouseMoved(evt);
+                }
+                public void mouseDragged(java.awt.event.MouseEvent evt) {
+                    GISMouseDragged(evt);
                 }
             });
             GIS.addPaintListener(new tatukgis.jdk.PaintListener() {
@@ -178,9 +227,13 @@ public class SimpleEditUI extends javax.swing.JFrame {
                     GISAfterPaint(evt);
                 }
                 public void PaintExtra(tatukgis.jdk.RenderEvent evt) {
+                    GISPaintExtra(evt);
                 }
             });
             GIS.addMouseListener(new java.awt.event.MouseAdapter() {
+                public void mousePressed(java.awt.event.MouseEvent evt) {
+                    GISMousePressed(evt);
+                }
                 public void mouseReleased(java.awt.event.MouseEvent evt) {
                     GISMouseReleased(evt);
                 }
@@ -361,6 +414,18 @@ public class SimpleEditUI extends javax.swing.JFrame {
                 }
             });
             jToolBar1.add(btnWinding);
+
+            btnEditorTools.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/EditorTools.png"))); // NOI18N
+            btnEditorTools.setToolTipText("Editor Tools");
+            btnEditorTools.setFocusable(false);
+            btnEditorTools.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+            btnEditorTools.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
+            btnEditorTools.addActionListener(new java.awt.event.ActionListener() {
+                public void actionPerformed(java.awt.event.ActionEvent evt) {
+                    btnEditorToolsActionPerformed(evt);
+                }
+            });
+            jToolBar1.add(btnEditorTools);
             jToolBar1.add(jSeparator6);
 
             btnInfo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/resources/DataTable.png"))); // NOI18N
@@ -472,11 +537,16 @@ public class SimpleEditUI extends javax.swing.JFrame {
         part = new VarParameter<>(0);
         
         if ( GIS.getIsEmpty() ) return;
-        
-        ptg = GIS.ScreenToMap( new TPoint(evt.getX(), evt.getY()));
-        if (SwingUtilities.isLeftMouseButton(evt)){
-            
+
+        if (oEditorHelper.getPickingDirection()){
+            // the click only selects a segment for the parallel or perpendicular lock
+            if (SwingUtilities.isLeftMouseButton(evt))
+                oEditorHelper.DoMouseUp(new TPoint(evt.getX(), evt.getY()));
+            GIS.InvalidateEditor(true);
+            return;
         }
+
+        ptg = GIS.ScreenToMap( new TPoint(evt.getX(), evt.getY()));
         if(SwingUtilities.isRightMouseButton(evt)){
             if ( GIS.getMode() == TGIS_ViewerMode.Edit ){
                 menuPos = ptg;
@@ -487,30 +557,29 @@ public class SimpleEditUI extends javax.swing.JFrame {
         
         if(SwingUtilities.isLeftMouseButton(evt)){
             if(GIS.getMode() == TGIS_ViewerMode.Edit){
-                if (editLayer == null) return;
-                
+                oEditorHelper.DoMouseUp(new TPoint(evt.getX(), evt.getY()));
+                if (editLayer == null) {
+                    // locks of X, Y and direction are for one point only
+                    tools.releasePosition();
+                    return;
+                }
+
                 GIS.getEditor().CreateShape(editLayer, ptg, TGIS_ShapeType.Unknown);
                 if(cbSnapping.getSelectedIndex() > 0){
-                    GIS.getEditor().setSnapLayer(GIS.Get(((TGIS_Layer)cbSnapping.getSelectedItem()).getName()));
+                    GIS.getEditor().setSnapLayer(GIS.Get(cbSnapping.getSelectedItem().toString()));
                 }else{
                     GIS.getEditor().setSnapLayer(null);
                 }
-                if(!btnInfo.isSelected()){
-                    info.setVisible(true);
-                    info.showInfo((TGIS_Shape)GIS.getEditor().getCurrentShape());
-                }
+                oEditorHelper.DoStartEdit();
+                GIS.InvalidateEditor(true);
+                showInfo((TGIS_Shape)GIS.getEditor().getCurrentShape());
                 editLayer = null;
                 btnEditActionPerformed(null);
             }else{
                 if(GIS.getMode() == TGIS_ViewerMode.Select){
                     endEdit();
-                    if(!btnInfo.isSelected()){
-                        if( info != null ){
-                            info.setVisible(true);
-                            info.showInfo((TGIS_Shape)GIS.getEditor().getCurrentShape());
-                        }
-                    }
-                    
+                    showInfo(null);
+
                     shp = (TGIS_Shape)GIS.Locate(ptg, 5/GIS.getZoom());
                     if(shp == null) return;
                     
@@ -521,25 +590,30 @@ public class SimpleEditUI extends javax.swing.JFrame {
                     if(shp == null) return;
 
                     GIS.getEditor().EditShape(shp, part.Value);
+                    oEditorHelper.DoStartEdit();
                     if(cbSnapping.getSelectedIndex() > 0)
                         GIS.getEditor().setSnapLayer(GIS.Get(cbSnapping.getSelectedItem().toString()));
                     else
                         GIS.getEditor().setSnapLayer(null);
 
                     GIS.setMode(TGIS_ViewerMode.Edit);
+                    GIS.InvalidateEditor(true);
 
-                        if( info != null ){
-                            info.setVisible(true);
-                            info.showInfo(shp);
-                        }
-                btnEditActionPerformed(null);
+                    showInfo(shp);
+                    btnEditActionPerformed(null);
                 }
             }
         }
     }//GEN-LAST:event_GISMouseReleased
 
     private void GISKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_GISKeyPressed
-        if(evt.getKeyCode() == KeyEvent.VK_CONTROL){
+        if(evt.getKeyCode() == KeyEvent.VK_ENTER)
+            tools.finishTool();
+        if(evt.getKeyCode() == KeyEvent.VK_ESCAPE)
+            tools.cancelTool();
+
+        // drawing tools use Ctrl
+        if(evt.getKeyCode() == KeyEvent.VK_CONTROL && oEditorHelper.getDrawingTool() == null){
             if(!vkControll){
                 GIS.setMode(TGIS_ViewerMode.Select);
                 vkControll = true;
@@ -554,7 +628,7 @@ public class SimpleEditUI extends javax.swing.JFrame {
     }//GEN-LAST:event_GISKeyPressed
 
     private void GISKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_GISKeyReleased
-        if(evt.getKeyCode() == KeyEvent.VK_CONTROL){
+        if(evt.getKeyCode() == KeyEvent.VK_CONTROL && vkControll){
             if(btnEdit.isSelected())
                 GIS.setMode(TGIS_ViewerMode.Edit);
             else if(btnDrag.isSelected())
@@ -576,12 +650,14 @@ public class SimpleEditUI extends javax.swing.JFrame {
     private void btnZoomActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnZoomActionPerformed
         initButtons();
         btnZoom.setSelected(true);
+        endEdit();
         GIS.setMode(TGIS_ViewerMode.Zoom);
     }//GEN-LAST:event_btnZoomActionPerformed
 
     private void btnDragActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDragActionPerformed
         initButtons();
         btnDrag.setSelected(true);
+        endEdit();
         GIS.setMode(TGIS_ViewerMode.Drag);
     }//GEN-LAST:event_btnDragActionPerformed
 
@@ -591,9 +667,10 @@ public class SimpleEditUI extends javax.swing.JFrame {
         btnRevert.setEnabled(true);
         btnDelete.setEnabled(true);
         btnWinding.setEnabled(true);
+        btnEditorTools.setEnabled(true);
 
         btnEdit.setSelected(true);
-        btnEdit.requestFocus();
+        GIS.requestFocusInWindow(); // Enter, Esc and Ctrl
         if(GIS.getMode() == TGIS_ViewerMode.Edit) return;
         endEdit();
         GIS.setMode(TGIS_ViewerMode.Select);
@@ -606,23 +683,32 @@ public class SimpleEditUI extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAddShapeActionPerformed
 
     private void btnUndoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUndoActionPerformed
+        // the last point of an unfinished curve first
+        if(oEditorHelper.DoUndoPending()){
+            GIS.InvalidateEditor(true);
+            return;
+        }
+
         GIS.getEditor().Undo();
         if(GIS.getAutoCenter())
             GIS.setZoom(GIS.getZoom());
+        oEditorHelper.DoUndo();
     }//GEN-LAST:event_btnUndoActionPerformed
 
     private void btnRedoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRedoActionPerformed
         GIS.getEditor().Redo();
         if(GIS.getAutoCenter())
             GIS.setZoom(GIS.getZoom());
+        oEditorHelper.DoRedo();
     }//GEN-LAST:event_btnRedoActionPerformed
 
     private void btnRevertActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRevertActionPerformed
         GIS.getEditor().RevertShape();
-        if(!btnInfo.isSelected()){
-            info.setVisible(true);
-            info.showInfo((TGIS_Shape)GIS.getEditor().getCurrentShape());
-        }
+        if(GIS.getEditor().getInEdit())
+            oEditorHelper.DoStartEdit();
+        else
+            btnSelectActionPerformed(null); // a new shape does not exist any more
+        showInfo((TGIS_Shape)GIS.getEditor().getCurrentShape());
     }//GEN-LAST:event_btnRevertActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
@@ -631,18 +717,12 @@ public class SimpleEditUI extends javax.swing.JFrame {
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     private void btnInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInfoActionPerformed
-        if(!btnInfo.isSelected()){
-            if(info == null){
-                info = new InfoUI();
-                info.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-                info.setVisible(true);
-            }else{
-                info.setVisible(true);
-                info.showInfo((TGIS_Shape)GIS.getEditor().getCurrentShape());
-            }
-        }else{
-            info.dispose();
+        if(info == null){
+            info = new InfoUI();
+            info.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         }
+        info.setVisible(true);
+        info.showInfo((TGIS_Shape)GIS.getEditor().getCurrentShape());
     }//GEN-LAST:event_btnInfoActionPerformed
 
     private void GISMouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_GISMouseMoved
@@ -653,7 +733,41 @@ public class SimpleEditUI extends javax.swing.JFrame {
         ptg = GIS.ScreenToMap(new TPoint(evt.getX(), evt.getY()));
         x.setText(String.format("x: %.4f", ptg.X));
         y.setText(String.format("y: %.4f", ptg.Y));
+
+        oEditorHelper.setCtrlPressed(evt.isControlDown());
+        oEditorHelper.setShiftPressed(evt.isShiftDown());
+        oEditorHelper.DoMouseMove(new TPoint(evt.getX(), evt.getY()));
+
+        GIS.repaint();
     }//GEN-LAST:event_GISMouseMoved
+
+    private void GISMouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_GISMouseDragged
+        GISMouseMoved(evt);
+    }//GEN-LAST:event_GISMouseDragged
+
+    private void GISMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_GISMousePressed
+        if(GIS.getIsEmpty()) return;
+
+        oEditorHelper.setCtrlPressed(evt.isControlDown());
+        oEditorHelper.setShiftPressed(evt.isShiftDown());
+
+        if(SwingUtilities.isLeftMouseButton(evt))
+            oEditorHelper.DoMouseDown(new TPoint(evt.getX(), evt.getY()));
+    }//GEN-LAST:event_GISMousePressed
+
+    private void GISPaintExtra(tatukgis.jdk.RenderEvent evt) {//GEN-FIRST:event_GISPaintExtra
+        oEditorHelper.setRenderer(evt.getRenderer());
+        oEditorHelper.DoCanvasPaint();
+    }//GEN-LAST:event_GISPaintExtra
+
+    private void btnEditorToolsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditorToolsActionPerformed
+        if(btnEditorTools.isSelected()){
+            tools.setLocation(getX() + getWidth(), getY());
+            tools.setVisible(true);
+        }else{
+            tools.setVisible(false);
+        }
+    }//GEN-LAST:event_btnEditorToolsActionPerformed
 
     private void btnWindingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnWindingActionPerformed
         GIS.getEditor().ChangeWinding();
@@ -661,10 +775,13 @@ public class SimpleEditUI extends javax.swing.JFrame {
 
     private void deletePartMnuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deletePartMnuActionPerformed
         GIS.getEditor().DeletePart();
+        if(GIS.getEditor().getInEdit())
+            oEditorHelper.DoStartEdit();
     }//GEN-LAST:event_deletePartMnuActionPerformed
 
     private void addPartMnuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addPartMnuActionPerformed
         GIS.getEditor().CreatePart(TGIS_Utils.GisPoint3DFrom2D(menuPos));
+        oEditorHelper.DoStartEdit();
     }//GEN-LAST:event_addPartMnuActionPerformed
 
     private void btnAutocenterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAutocenterActionPerformed
@@ -714,11 +831,15 @@ public class SimpleEditUI extends javax.swing.JFrame {
         btnRevert.setEnabled(false);
         btnDelete.setEnabled(false);
         btnWinding.setEnabled(false);
-        
+        btnEditorTools.setEnabled(false);
+
         editLayer = null;
-        
+
+        oEditorHelper.DoEndEdit();
         GIS.getEditor().EndEdit();
-        
+        GIS.getEditor().setEditorMode(TGIS_EditorModeEx.Normal);
+        tools.resetTool();
+        updateUndo();
     }
     
     private void selectClickSelf(){
@@ -762,6 +883,7 @@ public class SimpleEditUI extends javax.swing.JFrame {
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnDrag;
     private javax.swing.JButton btnEdit;
+    private javax.swing.JToggleButton btnEditorTools;
     private javax.swing.JButton btnFullExtent;
     private javax.swing.JButton btnInfo;
     private javax.swing.JButton btnNewStyle;
@@ -792,6 +914,8 @@ public class SimpleEditUI extends javax.swing.JFrame {
     // End of variables declaration//GEN-END:variables
     private TGIS_Layer editLayer;
     private TGIS_Point menuPos;
-    private Boolean vkControll;
+    private boolean vkControll;
     private InfoUI info;
+    private ToolsUI tools;
+    private TGIS_EditorHelper oEditorHelper;
 }

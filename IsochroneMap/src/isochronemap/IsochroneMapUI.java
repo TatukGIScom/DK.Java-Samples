@@ -187,7 +187,7 @@ public class IsochroneMapUI extends javax.swing.JFrame {
         btnZoomout = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("IsochroneMap - TatukGIS DK sample");
+        setTitle("IsochroneMap - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 
@@ -206,6 +206,7 @@ public class IsochroneMapUI extends javax.swing.JFrame {
 
         sldrLocal.setMaximum(10);
         sldrLocal.setMinimum(1);
+        sldrLocal.setValue(1);
 
         sldrHighway.setMaximum(10);
         sldrHighway.setMinimum(1);

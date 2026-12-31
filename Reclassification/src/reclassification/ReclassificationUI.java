@@ -134,7 +134,7 @@ public class ReclassificationUI extends javax.swing.JFrame {
         sgrdReclassTable.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Reclassification - TatukGIS DK sample");
+        setTitle("Reclassification - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setPreferredSize(new java.awt.Dimension(1200, 1000));
         setSize(new java.awt.Dimension(1200, 1000));
@@ -373,7 +373,7 @@ public class ReclassificationUI extends javax.swing.JFrame {
             if((startValStr.contains("nd") || startValStr.contains("nodata") || startValStr.contains("no-data")) && newExist)
                 reclassifier.setReclassNoDataValue(newValF);
             // Simple value-to-value reclassification
-            else if(endValStr.isEmpty() || (Objects.equals(startValF, endValF)) && startExist && newExist)
+            else if((endValStr.isEmpty() || Objects.equals(startValF, endValF)) && startExist && newExist)
                 reclassifier.AddReclassValue(startValF, newValF);
             // Assgin a new value for a value within the range
             else if(startExist && endExist && newExist)

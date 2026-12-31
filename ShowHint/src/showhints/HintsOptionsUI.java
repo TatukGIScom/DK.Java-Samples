@@ -25,11 +25,11 @@ public class HintsOptionsUI extends javax.swing.JFrame {
         for ( i = 0 ; i < wndClone.getItems().getCount() ; i++){
             ll = (TGIS_Layer)wndClone.getItems().getItems(i);
             if ( ll instanceof TGIS_LayerVector) cbLayer.addItem(ll.getName());
-            
-            if ( cbLayer.getItemCount() <= 0 ) return;
-            
-            cbLayer.setSelectedIndex(0);
         }
+        if ( cbLayer.getItemCount() <= 0 ) return;
+
+        cbLayer.setSelectedIndex(0);
+        cbLayer.setSelectedItem(hintLayer);
     }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -43,6 +43,7 @@ public class HintsOptionsUI extends javax.swing.JFrame {
         btnOk = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
         cbLayer.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -111,17 +112,21 @@ public class HintsOptionsUI extends javax.swing.JFrame {
         TGIS_LayerVector lv;
         javax.swing.DefaultListModel<String> lm = new javax.swing.DefaultListModel<>();
         
-        lv = (TGIS_LayerVector)wndClone.getItems().getItems(cbLayer.getSelectedIndex());
+        if ( cbLayer.getSelectedItem() == null ) return;
+
+        lv = (TGIS_LayerVector)wndClone.Get(cbLayer.getSelectedItem().toString());
         for ( j = 0 ; j < lv.getFields().getCount() ; j++ ){
             if ( lv.FieldInfo(j).getDeleted()) continue;
             lm.addElement(lv.FieldInfo(j).getNewName());
         }
         lField.setModel(lm);
+        if ( lm.getSize() > 0 ) lField.setSelectedIndex(0);
+        lField.setSelectedValue(hintField, true);
     }//GEN-LAST:event_cbLayerActionPerformed
 
     private void btnOkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOkActionPerformed
         hintField = lField.getSelectedValue();
-        hintLayer = cbLayer.getSelectedItem().toString();
+        hintLayer = (String)cbLayer.getSelectedItem();
         dispose();
     }//GEN-LAST:event_btnOkActionPerformed
 

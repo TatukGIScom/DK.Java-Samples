@@ -109,7 +109,7 @@ public class ShapeOperationsUI extends javax.swing.JFrame {
         lblSelected = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("ShapeTransform - TatukGIS DK sample");
+        setTitle("ShapeOperations - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 
@@ -337,8 +337,10 @@ public class ShapeOperationsUI extends javax.swing.JFrame {
 
         if (currShape != null)
         {
+            edtLayer.RevertAll();
             GIS.InvalidateTopmost();
             currShape = null;
+            edtShape = null;
             handleMouseMove = false;
         }
     }//GEN-LAST:event_rbRotateActionPerformed
@@ -351,8 +353,10 @@ public class ShapeOperationsUI extends javax.swing.JFrame {
 
         if (currShape != null)
         {
+            edtLayer.RevertAll();
             GIS.InvalidateTopmost();
             currShape = null;
+            edtShape = null;
             handleMouseMove = false;
         }
     }//GEN-LAST:event_rbScaleActionPerformed
@@ -365,8 +369,10 @@ public class ShapeOperationsUI extends javax.swing.JFrame {
 
         if (currShape != null)
         {
+            edtLayer.RevertAll();
             GIS.InvalidateTopmost();
             currShape = null;
+            edtShape = null;
             handleMouseMove = false;
         }
     }//GEN-LAST:event_rbMoveActionPerformed

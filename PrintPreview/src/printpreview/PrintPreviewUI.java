@@ -327,7 +327,7 @@ public class PrintPreviewUI extends javax.swing.JFrame {
 
         GIS_ControlPrintPreviewSimple1.setGIS_Viewer(GIS);
 
-        setTitle("PrintPreview - TatukGIS DK sample");
+        setTitle("PrintPreview - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 

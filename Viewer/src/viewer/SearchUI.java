@@ -26,7 +26,7 @@ public class SearchUI extends javax.swing.JFrame {
     }
 
     private void initOwn(){
-        int i,j;
+        int i;
         TGIS_Layer ll;
         TGIS_LayerVector lv;
         
@@ -49,15 +49,8 @@ public class SearchUI extends javax.swing.JFrame {
         }
         
         if(cbLayers.getItemCount() > 0){
+            // the list of fields is filled in cbLayersActionPerformed
             cbLayers.setSelectedIndex(0);
-            
-            lv = (TGIS_LayerVector)GIS.getItems().getItems(cbLayers.getSelectedIndex());
-            for(j = 0; j < lv.getFields().getCount() ; j++){
-                if(lv.FieldInfo(j).getDeleted()) continue;
-                cbFields.addItem(lv.FieldInfo(j).getNewName());
-            }
-            
-            cbFields.setSelectedIndex(0);
             btnSearch.setEnabled(true);
             tpLayer.setText("Layer: " + cbLayers.getItemAt(cbLayers.getSelectedIndex()));
         }else{
@@ -95,6 +88,7 @@ public class SearchUI extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Search");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
+        setResizable(false);
 
         extent.add(rbVisible);
         rbVisible.setText("Visible extent");
@@ -194,14 +188,16 @@ public class SearchUI extends javax.swing.JFrame {
 
     private void cbLayersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbLayersActionPerformed
         int j;
-        
-        cbFields.removeAllItems();
+        TGIS_LayerVector lv;
 
-        for( j = 0;  
-                j < ((TGIS_LayerVector)GIS.Get(cbLayers.getItemAt(cbLayers.getSelectedIndex()))).getFields().getCount();
-                j++){
-            if(((TGIS_LayerVector)GIS.Get(cbLayers.getItemAt(cbLayers.getSelectedIndex()))).FieldInfo(j).getDeleted()) continue;
-            cbFields.addItem(((TGIS_LayerVector)GIS.getItems().getItems(cbLayers.getSelectedIndex())).FieldInfo(j).getNewName());
+        cbFields.removeAllItems();
+        if(cbLayers.getSelectedIndex() < 0) return;
+
+        lv = (TGIS_LayerVector)GIS.Get(cbLayers.getItemAt(cbLayers.getSelectedIndex()));
+        if(lv == null) return;
+        for(j = 0; j < lv.getFields().getCount(); j++){
+            if(lv.FieldInfo(j).getDeleted()) continue;
+            cbFields.addItem(lv.FieldInfo(j).getNewName());
         }
         if(cbFields.getItemCount() > 0)
             cbFields.setSelectedIndex(0);        
@@ -219,11 +215,12 @@ public class SearchUI extends javax.swing.JFrame {
         TGIS_FieldInfo fld;
         String sql;
         
-        ll = (TGIS_LayerVector)GIS.getItems().getItems(cbLayers.getSelectedIndex());
+        if((cbLayers.getSelectedIndex() < 0) || (cbFields.getSelectedIndex() < 0)) return;
+        ll = (TGIS_LayerVector)GIS.Get(cbLayers.getItemAt(cbLayers.getSelectedIndex()));
         
         if((ll == null) ||
                 ((TGIS_LayerAbstract)ll instanceof TGIS_LayerPixel) ||
-                tbValue.getText() == "") return;
+                tbValue.getText().isEmpty()) return;
         if(rbVisible.isSelected())
             ext = GIS.getVisibleExtent();
         else
@@ -234,7 +231,7 @@ public class SearchUI extends javax.swing.JFrame {
         if(fld.getFieldType() == TGIS_FieldType.String){
             sql = cbFields.getItemAt(cbFields.getSelectedIndex()) +
                     cbOperations.getItemAt(cbOperations.getSelectedIndex()) +
-                    "'" + tbValue.getText() + "'";
+                    "'" + tbValue.getText().replace("'", "''") + "'";
         }else{
             sql = cbFields.getItemAt(cbFields.getSelectedIndex()) +
                     cbOperations.getItemAt(cbOperations.getSelectedIndex()) +

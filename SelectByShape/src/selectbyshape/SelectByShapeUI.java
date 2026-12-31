@@ -115,7 +115,7 @@ public class SelectByShapeUI extends javax.swing.JFrame {
         btnRect = new javax.swing.JToggleButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("SelectByShape - TatukGIS DK sample");
+        setTitle("SelectByShape - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 
@@ -288,7 +288,8 @@ public class SelectByShapeUI extends javax.swing.JFrame {
         ll = (TGIS_LayerVector)GIS.Get("Points");
         ll.Lock();
 
-        tmp = ll.CreateShape(TGIS_ShapeType.Point);
+        tmp = null;
+        buf = null;
 
         if(btnCircle.isSelected()){
             // Convert the anchor screen pixel to a map coordinate (centre of circle)
@@ -321,7 +322,6 @@ public class SelectByShapeUI extends javax.swing.JFrame {
             // Re-convert the first corner for use during rectangle construction below
             ptg1 = GIS.ScreenToMap(oldpos);
         }
-        buf = ll.CreateShape(TGIS_ShapeType.Unknown);
 
         // --- Rebuild the "Buffers" layer with the new selection shape ---
         ll = (TGIS_LayerVector)GIS.Get("Buffers");
@@ -352,6 +352,10 @@ public class SelectByShapeUI extends javax.swing.JFrame {
             buf.AddPoint(ptg2);
             buf.AddPoint(TGIS_Utils.GisPoint(ptg2.X, ptg1.Y));
         }
+
+        // the selection shape is on the "Buffers" layer now, stop drawing the rubber band
+        oldpos2 = oldpos;
+        oldRadius = 0;
 
         // --- Perform the spatial query on the base Counties layer ---
         ll = (TGIS_LayerVector)GIS.getItems().getItems(0);

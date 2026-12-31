@@ -14,8 +14,7 @@
  *       The global registry of all known map-projection methods (Mercator,
  *       Lambert Conformal Conic, Albers, UTM, etc.).  Each entry exposes a
  *       getWKT() identifier string used both for display and catalogue lookup.
- *       Note: this sample adds ALL projections (not just IsStandard ones) to
- *       demonstrate the full breadth of the catalogue.
+ *       Only projections flagged IsStandard are listed.
  *
  *   TGIS_CSProjectedCoordinateSystem
  *       A full coordinate reference system (CRS) assembled at runtime from
@@ -73,35 +72,35 @@ public class ProjectionsUI extends javax.swing.JFrame {
     }
 
     /**
-     * Populates the projection combo box with all known projection names and
-     * opens the bundled world map project.
+     * Populates the projection combo box with the sorted "standard"
+     * projection names and opens the bundled world map project.
      *
-     * <p>Unlike the other language ports this method adds every projection
-     * from the catalogue (not just "standard" ones) because the Java combo
-     * box is editable and the full list is useful for demonstration purposes.</p>
-     *
-     * <p>{@code GIS.InvalidateWholeMap()} forces a full repaint after the map
-     * is opened, and {@code GIS.FullExtent()} zooms to the global extent in
-     * whatever CRS the project specifies.</p>
+     * <p>After the map is opened the first projection is applied, so the
+     * viewer starts in the coordinate system shown in the combo box.</p>
      */
     @SuppressWarnings("unchecked")
     private void initOwn(){
         int i;
-        // Add every projection WKT name to the combo box so the user can
-        // explore the complete TatukGIS projection catalogue.
+        // Collect the "standard" projection WKT names into a sorted set so
+        // the combo box lists them in alphabetical order, like the other ports.
+        java.util.TreeSet<String> lst = new java.util.TreeSet<>();
         for (i = 0; i < TGIS_Utils.getCSProjList().Count(); i++)
             {
-                comboBox.addItem(TGIS_Utils.getCSProjList().getProjection(i).getWKT());
+                if (TGIS_Utils.getCSProjList().getProjection(i).getIsStandard())
+                    lst.add(TGIS_Utils.getCSProjList().getProjection(i).getWKT());
+            }
+        for (String wkt : lst)
+            {
+                comboBox.addItem(wkt);
             }
 
         // Open the bundled world map; path is resolved by GisSamplesDataDirDownload.
         GIS.Open(TGIS_Utils.GisSamplesDataDirDownload() + "/Samples/Projects/world.ttkproject");
 
-        // Force a full repaint so all layers are rendered immediately.
-        GIS.InvalidateWholeMap();
-
-        // Zoom to the world extent in the project's default CRS.
-        GIS.FullExtent();
+        // Apply the first projection after loading so the map starts in the
+        // projection shown in the combo box.
+        comboBox.setSelectedIndex(0);
+        comboBoxActionPerformed(null);
     }
 
     /**
@@ -117,7 +116,7 @@ public class ProjectionsUI extends javax.swing.JFrame {
         GIS = new tatukgis.jdk.TGIS_ViewerWnd();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Projections - TatukGIS DK sample");
+        setTitle("Projections - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

@@ -23,6 +23,7 @@ public class HelpUI extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Help");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
+        setResizable(false);
 
         taHelp.setEditable(false);
         taHelp.setColumns(20);

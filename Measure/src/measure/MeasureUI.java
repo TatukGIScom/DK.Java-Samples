@@ -145,7 +145,7 @@ public class MeasureUI extends javax.swing.JFrame {
         tfArea = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("SelectByShape - TatukGIS DK sample");
+        setTitle("Measure - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
             setSize(new java.awt.Dimension(800, 600));
 

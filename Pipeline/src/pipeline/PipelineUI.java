@@ -5,12 +5,14 @@ import java.awt.Toolkit;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -72,13 +74,13 @@ public class PipelineUI extends javax.swing.JFrame {
             int asd = eventManager.getCount();
             for( i = 0; i < asd; i++ ){
                 //dynamically add or remove progress controls
-                if( progressBarList.size() <= i ){
+                while( progressBarList.size() <= i ){
                   addInfoLabel();
                   addEtlLabel(); 
                   addProgressBar();
                 }
 
-                if(progressBarList.size() > eventManager.getCount()){
+                while(progressBarList.size() > eventManager.getCount()){
                   deleteInfoLabel() ;
                   deleteEtlLabel() ;
                   deleteProgressBar() ;
@@ -223,8 +225,11 @@ public class PipelineUI extends javax.swing.JFrame {
 
         try {
             f = _f;
-            br = new BufferedReader( new FileReader(f) );
+            br = new BufferedReader( new InputStreamReader( new FileInputStream(f), StandardCharsets.UTF_8 ) );
             line = br.readLine();
+            // skip a UTF-8 byte order mark at the start of the file
+            if ( line != null && line.startsWith("﻿") )
+                line = line.substring(1);
 
             while( line != null ){
                 taCode.append(line + "\r\n");
@@ -298,7 +303,7 @@ public class PipelineUI extends javax.swing.JFrame {
         });
         
         prepareCommands();
-        for( i = 0; i < oPipelineCommands.getCount()- 1; i++ ){
+        for( i = 0; i < oPipelineCommands.getCount(); i++ ){
             lstModel.addElement(oPipelineCommands.getStrings(i));
         }
         
@@ -347,7 +352,7 @@ public class PipelineUI extends javax.swing.JFrame {
         fcSave.setFileFilter(null);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Pipeline - TatukGIS DK sample");
+        setTitle("Pipeline - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
 
         lblCommands.setText("Commands");
@@ -476,7 +481,7 @@ public class PipelineUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void lstCommandsMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lstCommandsMouseClicked
-        if( evt.getClickCount() == 2 ){          
+        if( evt.getClickCount() == 2 && lstCommands.getSelectedIndex() >= 0 ){
             try {
                 oPipelineLine = taCode.getLineOfOffset(taCode.getCaretPosition()) + 1 ;
                 oPipeline.ShowForm(lstModel.getElementAt(lstCommands.getSelectedIndex()), oPipelineLine);

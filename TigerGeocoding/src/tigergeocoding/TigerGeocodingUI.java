@@ -56,7 +56,7 @@ public class TigerGeocodingUI extends javax.swing.JFrame {
         busy = new TGIS_BusyEvent() {
             @Override
             public void Invoke(Object o, TGIS_BusyEventArgs tgsb) {
-                throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+                // a place for a progress bar: tgsb.getPos(), tgsb.getEndPos()
             }
         };
         
@@ -70,20 +70,26 @@ public class TigerGeocodingUI extends javax.swing.JFrame {
         }
         if(layerSrc != null){
             GIS.Close();
+            layerSrc = null;
         }
-        
+
         btnFirst.setEnabled(false);
         btnAll.setEnabled(false);
         btnHelp.setEnabled(false);
         btnMatches.setEnabled(false);
         
-        GIS.Lock();
         GIS.setBusyEvent(busy);
-        GIS.Open((_path));
-        GIS.setBusyEvent(null);
-        
+        try{
+            GIS.Open(_path);
+        }finally{
+            GIS.setBusyEvent(null);
+        }
+
+        if(GIS.getIsEmpty()) return;
+        if(!(GIS.getItems().getItems(0) instanceof TGIS_LayerVector)) return;
         layerSrc = (TGIS_LayerVector)GIS.getItems().getItems(0);
-        if(layerSrc == null) return;
+
+        GIS.Lock();
         layerSrc.getParams().getLine().setSmartSize(-1);
         layerSrc.getParams().getLabels().setField("FULLNAME");
         layerSrc.getParams().getLabels().setAlignment(TGIS_LabelAlignment.Follow);
@@ -108,8 +114,8 @@ public class TigerGeocodingUI extends javax.swing.JFrame {
         
         geoObj = new TGIS_Geocoding(layerSrc);
         geoObj.setOffset(0.0001);
-        geoObj.LoadFormulas(TGIS_Utils.GisSamplesDataDirDownload() + "/samples/Geocoding/us_addresses.geo", 
-                TGIS_Utils.GisSamplesDataDirDownload() + "/samples/Geocoding/tiger2008.geo",
+        geoObj.LoadFormulas(TGIS_Utils.GisSamplesDataDirDownload() + "/Samples/Geocoding/us_addresses.geo", 
+                TGIS_Utils.GisSamplesDataDirDownload() + "/Samples/Geocoding/tiger2008.geo",
                 "");
         
         GIS.Unlock();
@@ -171,7 +177,7 @@ public class TigerGeocodingUI extends javax.swing.JFrame {
             if(_findFirst){
                 if(i == 0){
                     for(j = 0; j < fieldNames.size(); j++){
-                        s = shp.GetField(fieldNames.get(j)).toString();
+                        s = String.valueOf(shp.GetField(fieldNames.get(j)));
                         lstModel.addElement(fieldNames.get(j) + " = " + s);
                     }
                 }
@@ -187,8 +193,8 @@ public class TigerGeocodingUI extends javax.swing.JFrame {
                     if(i == 0){
                         lstModel.addElement("---------------------------");                                
                         for(j = 0; j < fieldNames.size(); j++){
-                            s = shp.GetField(fieldNames.get(j).toString()).toString();
-                            lstModel.addElement(fieldNames.get(j) + s);                           
+                            s = String.valueOf(shp.GetField(fieldNames.get(j)));
+                            lstModel.addElement(fieldNames.get(j) + " = " + s);                           
                         }
                     }
                 }
@@ -202,10 +208,14 @@ public class TigerGeocodingUI extends javax.swing.JFrame {
             shp.Unlock();
         }
         
-        GIS.Lock();
-        GIS.setVisibleExtent(layerResult.getExtent());
-        GIS.setZoom(0.7 * GIS.getZoom());
-        GIS.Unlock();
+        if(r >= 0){
+            GIS.Lock();
+            GIS.setVisibleExtent(layerResult.getExtent());
+            GIS.setZoom(0.7 * GIS.getZoom());
+            GIS.Unlock();
+        }else{
+            GIS.InvalidateWholeMap();
+        }
     }
     
     private int parse(boolean _findFirst, boolean _extendedScope){
@@ -264,7 +274,7 @@ public class TigerGeocodingUI extends javax.swing.JFrame {
         GIS_Scale = new tatukgis.jdk.TGIS_ControlScale();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("TigerGeocoding - TatukGIS DK sample");
+        setTitle("TigerGeocoding - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
 
         jToolBar1.setRollover(true);
@@ -419,7 +429,7 @@ public class TigerGeocodingUI extends javax.swing.JFrame {
 
     private void btnOpenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOpenActionPerformed
         if(fcOpen.showOpenDialog(this) == JFileChooser.APPROVE_OPTION)
-            GIS.Open(fcOpen.getSelectedFile().toString());        
+            openCovarage(fcOpen.getSelectedFile().toString());
     }//GEN-LAST:event_btnOpenActionPerformed
 
     private void btnHelpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHelpActionPerformed

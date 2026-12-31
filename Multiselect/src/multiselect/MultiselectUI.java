@@ -46,7 +46,7 @@ public class MultiselectUI extends javax.swing.JFrame {
         btnZoomOut = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Multiselect - TatukGIS DK sample");
+        setTitle("Multiselect - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 
@@ -170,7 +170,7 @@ public class MultiselectUI extends javax.swing.JFrame {
                     GIS_ControlAttributes.ShowShape(tmp1);
                 }
         
-                for(i = 0; i < ll.getItems().getCount() - 1; i++){
+                for(i = 0; i < ll.getItems().getCount(); i++){
                     tmp1 = ll.getItems().getItems(i);
                     if(tmp1.getIsSelected()){
                         selected +=  tmp1.GetField("NAME") + "\n";

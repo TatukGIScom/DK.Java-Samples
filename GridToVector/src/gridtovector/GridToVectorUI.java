@@ -68,7 +68,7 @@ public class GridToVectorUI extends javax.swing.JFrame {
         tfPointSpacing = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("GridToVector - TatukGIS DK sample");
+        setTitle("GridToVector - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 
@@ -115,6 +115,7 @@ public class GridToVectorUI extends javax.swing.JFrame {
 
         lblTolerance.setText("Tolerance:");
 
+        chbIgnoreNoData.setSelected(true);
         chbIgnoreNoData.setText("Ignore NoData");
 
         javax.swing.GroupLayout gbCommonLayout = new javax.swing.GroupLayout(gbCommon);

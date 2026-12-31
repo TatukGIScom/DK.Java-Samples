@@ -54,6 +54,7 @@ public class EditUI extends javax.swing.JFrame {
         setTitle("Edit configuration");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
             setPreferredSize(new java.awt.Dimension(400, 600));
+        setResizable(false);
             addComponentListener(new java.awt.event.ComponentAdapter() {
                 public void componentShown(java.awt.event.ComponentEvent evt) {
                     formComponentShown(evt);

@@ -166,8 +166,8 @@ public class CustomPaintUI extends javax.swing.JFrame {
                 // Build the label rectangle 20 pixels above the primitive
                 rect2.Left = pt.X;
                 rect2.Top = pt.Y - 20;
-                rect2.Right = pt.X + 50;
-                rect2.Bottom = pt.Y - 20;
+                rect2.Right = pt.X + 60;
+                rect2.Bottom = pt.Y;
 
                 // Ensure the renderer reference is current for this shape
                 tgs.getShape().getLayer().getRenderer();
@@ -270,6 +270,26 @@ public class CustomPaintUI extends javax.swing.JFrame {
         bmp = new TGIS_Bitmap();
         bmp.LoadFromFile(TGIS_Utils.GisSamplesDataDirDownload() + "/Symbols/police.bmp");
 
+        // Register the full-frame overlay callback (PaintExtra) on the viewer
+        GIS.addPaintListener(new tatukgis.jdk.PaintListener() {
+            @Override
+            public void BeforePaint(tatukgis.jdk.PaintEvent evt) {
+            }
+            @Override
+            public void BeforePaintRenderer(tatukgis.jdk.RenderEvent evt) {
+            }
+            @Override
+            public void PaintExtra(tatukgis.jdk.RenderEvent evt) {
+                GISPaintExtra(evt);
+            }
+            @Override
+            public void AfterPaint(tatukgis.jdk.PaintEvent evt) {
+            }
+            @Override
+            public void AfterPaintRenderer(tatukgis.jdk.RenderEvent evt) {
+            }
+        });
+
         GIS.FullExtent();
     }
 
@@ -285,7 +305,7 @@ public class CustomPaintUI extends javax.swing.JFrame {
         GIS = new tatukgis.jdk.TGIS_ViewerWnd();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("CustomPaint - TatukGIS DK sample");
+        setTitle("CustomPaint - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

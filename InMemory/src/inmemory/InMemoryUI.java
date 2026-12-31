@@ -44,7 +44,7 @@ public class InMemoryUI extends javax.swing.JFrame {
         jSeparator4 = new javax.swing.JToolBar.Separator();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("InMemory - TatukGIS DK sample");
+        setTitle("InMemory - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

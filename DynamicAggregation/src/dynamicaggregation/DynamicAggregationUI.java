@@ -86,7 +86,7 @@ public class DynamicAggregationUI extends javax.swing.JFrame {
         cbxThreshhold = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("DynamicAggregation - TatukGIS DK sample");
+        setTitle("DynamicAggregation - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setPreferredSize(new java.awt.Dimension(1000, 600));
         setSize(new java.awt.Dimension(1000, 600));
@@ -178,7 +178,7 @@ public class DynamicAggregationUI extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        getAccessibleContext().setAccessibleName("DynamicAggregation - TatukGIS DK sample");
+        getAccessibleContext().setAccessibleName("DynamicAggregation - TatukGIS DK.Java Swing Sample");
 
         pack();
         setLocationRelativeTo(null);

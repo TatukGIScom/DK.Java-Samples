@@ -62,7 +62,21 @@ public class SQLLayerUI extends javax.swing.JFrame {
         // Note: the .ttkls file must reference a locally accessible database.
         // For a different database, edit data/gistest.ttkls before running.
         TGIS_Layer la;
-        GIS.Open("././data/gistest.ttkls");
+        java.io.File ttkls = new java.io.File("data/gistest.ttkls");
+
+        // The .ttkls file and its database are read relative to the working
+        // folder; without this check a missing file is reported by the DK as
+        // an unsupported SQL dialect.
+        if (!ttkls.exists()) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "File not found: " + ttkls.getAbsolutePath() + "\n" +
+                "Run the sample from its project folder " +
+                "(the folder that contains data/gistest.ttkls).",
+                "SQLLayer", javax.swing.JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
+        GIS.Open(ttkls.getPath());
 
         // Retrieve the first layer from the viewer's layer collection.
         // TGIS_ViewerWnd.getItems() returns the layer manager; index 0 is the
@@ -92,7 +106,7 @@ public class SQLLayerUI extends javax.swing.JFrame {
         btnDrag = new javax.swing.JButton();       // Activate pan/drag mode
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("SQLLayer - TatukGIS DK sample");
+        setTitle("SQLLayer - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 

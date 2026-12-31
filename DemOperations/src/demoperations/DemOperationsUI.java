@@ -116,9 +116,9 @@ public class DemOperationsUI extends javax.swing.JFrame {
                 minz = GIS_MAX_SINGLE;
                 maxz = -GIS_MAX_SINGLE;
 
-                ZFactor = 2.0;
-                Azimuth = (double)trbShadow.getValue();
-                Altitude = 15.0;
+                ZFactor = 0.00002;
+                Azimuth = 225.0;
+                Altitude = 45.0;
 
                 sin_alt_rad = Math.sin(Altitude * DEG_TO_RAD);
                 az_rad = Azimuth * DEG_TO_RAD;
@@ -261,7 +261,7 @@ public class DemOperationsUI extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("DemOperations - TatukGIS DK sample");
+        setTitle("DemOperations - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
 
         jToolBar1.setFloatable(false);
@@ -388,7 +388,7 @@ public class DemOperationsUI extends javax.swing.JFrame {
 
         tfAltitude.setText("45");
 
-        tfZFactor.setText("1");
+        tfZFactor.setText("0.00002");
 
         cbxCombined.setText("Combined");
 

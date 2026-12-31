@@ -107,7 +107,7 @@ public class PixelEditUI extends javax.swing.JFrame {
         tGIS_ControlLegend1 = new tatukgis.jdk.TGIS_ControlLegend();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("PixelEdit - TatukGIS DK sample");
+        setTitle("PixelEdit - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/icon.png")));
         setSize(new java.awt.Dimension(800, 600));
 
@@ -422,6 +422,8 @@ public class PixelEditUI extends javax.swing.JFrame {
 
         taInfo.setText("");
 
+        GIS.Close();  // the file can be open from the previous run
+        new java.io.File("test.jpg").delete();  // Build() does not overwrite an existing file
         lp = new TGIS_LayerJPG();
 
         // Build() creates the JPEG file with the given georeferencing and dimensions
@@ -468,6 +470,8 @@ public class PixelEditUI extends javax.swing.JFrame {
         taInfo.setText("");
         rnd = new Random();
 
+        GIS.Close();  // the file can be open from the previous run
+        new java.io.File("test.grd").delete();  // Build() does not overwrite an existing file
         lp = new TGIS_LayerGRD();
 
         // Build the GRD file with the same world-extent georeferencing as the JPG above

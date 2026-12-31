@@ -46,7 +46,7 @@ public class EnumeratorsUI extends javax.swing.JFrame {
         btnEnumerator = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Enumerators - TatukGIS DK sample");
+        setTitle("Enumerators - TatukGIS DK.Java Swing Sample");
         setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/resources/"
             + "icon.png")));
 setSize(new java.awt.Dimension(800, 600));
